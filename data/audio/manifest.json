@@ -1,0 +1,106 @@
+{
+  "q-1-3-013": {
+    "id": "q-1-3-013",
+    "number": "Q33",
+    "domain": "D1",
+    "path": "data/audio/q-1-3-013.mp3",
+    "chars_question": 909,
+    "chars_answer": 521
+  },
+  "q-1-4-002": {
+    "id": "q-1-4-002",
+    "number": "Q59",
+    "domain": "D1",
+    "path": "data/audio/q-1-4-002.mp3",
+    "chars_question": 842,
+    "chars_answer": 511
+  },
+  "q-5-5-002": {
+    "id": "q-5-5-002",
+    "number": "Q25",
+    "domain": "D5",
+    "path": "data/audio/q-5-5-002.mp3",
+    "chars_question": 1034,
+    "chars_answer": 475
+  },
+  "q-1-3-003": {
+    "id": "q-1-3-003",
+    "number": "Q28",
+    "domain": "D1",
+    "path": "data/audio/q-1-3-003.mp3",
+    "chars_question": 891,
+    "chars_answer": 436
+  },
+  "q-4-3-002": {
+    "id": "q-4-3-002",
+    "number": "Q31",
+    "domain": "D4",
+    "path": "data/audio/q-4-3-002.mp3",
+    "chars_question": 928,
+    "chars_answer": 423
+  },
+  "q-2-2-005": {
+    "id": "q-2-2-005",
+    "number": "Q28",
+    "domain": "D2",
+    "path": "data/audio/q-2-2-005.mp3",
+    "chars_question": 869,
+    "chars_answer": 410
+  },
+  "q-1-3-017": {
+    "id": "q-1-3-017",
+    "number": "Q52",
+    "domain": "D1",
+    "path": "data/audio/q-1-3-017.mp3",
+    "chars_question": 851,
+    "chars_answer": 440
+  },
+  "q-4-6-007": {
+    "id": "q-4-6-007",
+    "number": "Q09",
+    "domain": "D4",
+    "path": "data/audio/q-4-6-007.mp3",
+    "chars_question": 843,
+    "chars_answer": 406
+  },
+  "q-2-1-001": {
+    "id": "q-2-1-001",
+    "number": "Q12",
+    "domain": "D2",
+    "path": "data/audio/q-2-1-001.mp3",
+    "chars_question": 1006,
+    "chars_answer": 344
+  },
+  "q-3-5-001": {
+    "id": "q-3-5-001",
+    "number": "Q06",
+    "domain": "D3",
+    "path": "data/audio/q-3-5-001.mp3",
+    "chars_question": 608,
+    "chars_answer": 322
+  },
+  "q-2-2-004": {
+    "id": "q-2-2-004",
+    "number": "Q54",
+    "domain": "D2",
+    "path": "data/audio/q-2-2-004.mp3",
+    "chars_question": 827,
+    "chars_answer": 410
+  },
+  "q-5-1-003": {
+    "id": "q-5-1-003",
+    "number": "Q59",
+    "domain": "D5",
+    "path": "data/audio/q-5-1-003.mp3",
+    "chars_question": 782,
+    "chars_answer": 393
+  },
+  "q-5-2-004": {
+    "id": "q-5-2-004",
+    "number": "Q01",
+    "domain": "D5",
+    "path": "data/audio/q-5-2-004.mp3",
+    "chars_question": 900,
+    "chars_answer": 331
+  }
+}
