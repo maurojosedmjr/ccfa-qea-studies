@@ -11,12 +11,12 @@ from pathlib import Path
 QUESTIONS_PATH = Path("data/questions.json")
 OUT_PATH = Path("docs/questions.html")
 
-DOMAIN_NAMES = {
-    "D1": "D1 — Agentic Architecture & Orchestration",
-    "D2": "D2 — Tool Design & MCP Integration",
-    "D3": "D3 — Claude Code Configuration & Workflows",
-    "D4": "D4 — Prompt Engineering & Structured Output",
-    "D5": "D5 — Context Management & Reliability",
+DOMAIN_TITLES = {
+    "D1": "Agentic Architecture & Orchestration",
+    "D2": "Tool Design & MCP Integration",
+    "D3": "Claude Code Configuration & Workflows",
+    "D4": "Prompt Engineering & Structured Output",
+    "D5": "Context Management & Reliability",
 }
 
 SOURCE_NOTE = (
@@ -65,10 +65,18 @@ def main():
     toc_links = []
     for domain in sorted(by_domain):
         qs = sorted(by_domain[domain], key=lambda q: q["number"])
-        heading = DOMAIN_NAMES.get(domain, domain)
+        title = DOMAIN_TITLES.get(domain, domain)
+        heading = f"{domain} — {title}"
         items = "\n".join(render_question(q) for q in qs)
         sections.append(f'<h2 class="domain-heading" id="{e(domain)}">{e(heading)}</h2>\n{items}')
-        toc_links.append(f'<a href="#{e(domain)}">{e(heading)} <span class="toc-count">({len(qs)})</span></a>')
+        toc_links.append(f"""
+    <div class="toc-btn-wrap">
+      <a class="toc-btn" href="#{e(domain)}">
+        <span class="toc-code">{e(domain)}</span>
+        <span class="toc-name">{e(title)}</span>
+        <span class="toc-count">{len(qs)} perguntas</span>
+      </a>
+    </div>""")
 
     body = "\n".join(sections)
     toc = "\n    ".join(toc_links)
