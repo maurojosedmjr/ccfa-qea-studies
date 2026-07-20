@@ -212,17 +212,25 @@ body.questions header {
 }
 
 details.question {
-  background: rgba(237, 227, 208, 0.05);
-  border: 1px solid rgba(237, 227, 208, 0.12);
-  border-radius: 0.75rem;
-  margin-bottom: 0.75rem;
-  padding: 0.9rem 1.1rem;
+  background: rgba(237, 227, 208, 0.04);
+  border: 1px solid rgba(237, 227, 208, 0.15);
+  border-radius: 0.85rem;
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+details.question[open] {
+  border-color: rgba(111, 207, 151, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 details.question summary {
   cursor: pointer;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 500;
 }
 
 details.question summary .qmeta {
@@ -237,8 +245,11 @@ details.question summary .qmeta {
 .hint {
   text-align: center;
   font-size: 0.8rem;
-  opacity: 0.55;
-  margin: -1.25rem 0 1.5rem;
+  opacity: 0.6;
+  margin: -1rem 0 1.2rem;
+  padding: 0.5rem;
+  color: var(--aqua-bright);
+  font-weight: 500;
 }
 
 .options {
@@ -251,19 +262,23 @@ details.question summary .qmeta {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
   background: rgba(237, 227, 208, 0.04);
-  border: 1px solid rgba(237, 227, 208, 0.12);
+  border: 1px solid rgba(237, 227, 208, 0.14);
   color: var(--beige);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
-.option-btn:hover { background: rgba(237, 227, 208, 0.09); }
+.option-btn:hover {
+  background: rgba(237, 227, 208, 0.12);
+  border-color: rgba(237, 227, 208, 0.25);
+  transform: translateX(2px);
+}
 
 .option-row.selected .option-btn {
   border-color: var(--aqua-bright);
@@ -286,29 +301,39 @@ details.question summary .qmeta {
 
 .explanation {
   display: none;
-  font-size: 0.85rem;
-  opacity: 0.75;
-  margin: 0.3rem 0 0 0.75rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  opacity: 0.8;
+  margin: 0.5rem 0 0 1rem;
+  line-height: 1.6;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid rgba(111, 207, 151, 0.4);
+  padding-left: 0.85rem;
 }
 
 .quiz.revealed .explanation { display: block; }
 
 .verify-btn {
   display: block;
-  margin: 1rem auto 0;
+  margin: 1.2rem auto 0;
   background: var(--aqua);
   color: var(--navy-deep);
   font-weight: 700;
   border: none;
-  padding: 0.6rem 1.4rem;
-  border-radius: 0.55rem;
-  font-size: 0.9rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 0.65rem;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
-.verify-btn:hover { background: var(--aqua-bright); }
+.verify-btn:hover {
+  background: var(--aqua-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.verify-btn:active { transform: translateY(0); }
 
 .quiz.revealed .verify-btn {
   opacity: 0.5;
