@@ -1,0 +1,213 @@
+:root {
+  --navy: #0B1D3A;
+  --navy-deep: #081428;
+  --beige: #EDE3D0;
+  --aqua: #4FB8A8;
+  --aqua-bright: #6FCF97;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: var(--beige);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--aqua-bright); }
+
+/* ---- landing page (index.html) ---- */
+
+body.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+body.landing main { max-width: 32rem; width: 100%; }
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--aqua-bright);
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+  opacity: 0.9;
+}
+
+.card {
+  background: rgba(237, 227, 208, 0.06);
+  border: 1px solid rgba(237, 227, 208, 0.14);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--aqua);
+  color: var(--navy-deep);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.9rem 1.75rem;
+  border-radius: 0.65rem;
+  font-size: 1.05rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cta:hover {
+  background: var(--aqua-bright);
+  transform: translateY(-1px);
+}
+
+.feed-url {
+  display: block;
+  margin-top: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--beige);
+  opacity: 0.7;
+  word-break: break-all;
+  user-select: all;
+}
+
+.note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--beige);
+  opacity: 0.65;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+footer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+footer a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+footer a:hover { border-bottom-color: var(--aqua-bright); }
+
+/* ---- questions page ---- */
+
+body.questions {
+  padding: 2rem 1.25rem 4rem;
+}
+
+body.questions .wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+body.questions header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.attribution {
+  background: rgba(237, 227, 208, 0.06);
+  border: 1px solid rgba(237, 227, 208, 0.14);
+  border-radius: 0.65rem;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.75;
+  margin-bottom: 1.5rem;
+}
+
+#search {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(237, 227, 208, 0.2);
+  background: rgba(237, 227, 208, 0.06);
+  color: var(--beige);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+#search::placeholder { color: rgba(237, 227, 208, 0.5); }
+
+.domain-heading {
+  color: var(--aqua-bright);
+  font-size: 1.1rem;
+  margin: 2rem 0 0.75rem;
+  border-bottom: 1px solid rgba(237, 227, 208, 0.15);
+  padding-bottom: 0.4rem;
+}
+
+details.question {
+  background: rgba(237, 227, 208, 0.05);
+  border: 1px solid rgba(237, 227, 208, 0.12);
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1.1rem;
+}
+
+details.question summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+details.question summary .qmeta {
+  display: block;
+  color: var(--aqua-bright);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+}
+
+.options li {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: rgba(237, 227, 208, 0.04);
+}
+
+.options li.correct {
+  background: rgba(111, 207, 151, 0.15);
+  border: 1px solid rgba(111, 207, 151, 0.4);
+}
+
+.options li .letter { font-weight: 700; margin-right: 0.4rem; }
+
+.explanation {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
