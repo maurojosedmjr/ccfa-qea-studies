@@ -62,13 +62,16 @@ def main():
         by_domain.setdefault(q["domain"], []).append(q)
 
     sections = []
+    toc_links = []
     for domain in sorted(by_domain):
         qs = sorted(by_domain[domain], key=lambda q: q["number"])
         heading = DOMAIN_NAMES.get(domain, domain)
         items = "\n".join(render_question(q) for q in qs)
-        sections.append(f'<h2 class="domain-heading">{e(heading)}</h2>\n{items}')
+        sections.append(f'<h2 class="domain-heading" id="{e(domain)}">{e(heading)}</h2>\n{items}')
+        toc_links.append(f'<a href="#{e(domain)}">{e(heading)} <span class="toc-count">({len(qs)})</span></a>')
 
     body = "\n".join(sections)
+    toc = "\n    ".join(toc_links)
 
     html_out = f"""<!doctype html>
 <html lang="pt-BR">
@@ -87,6 +90,10 @@ def main():
   </header>
 
   <p class="attribution">{e(SOURCE_NOTE)}</p>
+
+  <nav class="toc">
+    {toc}
+  </nav>
 
   <input id="search" type="search" placeholder="Buscar por palavra-chave, cenário ou domínio (D1-D5)...">
   <p class="hint">Clique numa opção e depois em "Verificar resposta" pra conferir.</p>

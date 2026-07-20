@@ -16,10 +16,18 @@
 
   <p class="attribution">Practice questions and explanations sourced from claudecertificationguide.com (independent community study guide, not affiliated with Anthropic). Personal study use only, not for redistribution.</p>
 
+  <nav class="toc">
+    <a href="#D1">D1 — Agentic Architecture &amp; Orchestration <span class="toc-count">(49)</span></a>
+    <a href="#D2">D2 — Tool Design &amp; MCP Integration <span class="toc-count">(36)</span></a>
+    <a href="#D3">D3 — Claude Code Configuration &amp; Workflows <span class="toc-count">(39)</span></a>
+    <a href="#D4">D4 — Prompt Engineering &amp; Structured Output <span class="toc-count">(31)</span></a>
+    <a href="#D5">D5 — Context Management &amp; Reliability <span class="toc-count">(39)</span></a>
+  </nav>
+
   <input id="search" type="search" placeholder="Buscar por palavra-chave, cenário ou domínio (D1-D5)...">
   <p class="hint">Clique numa opção e depois em "Verificar resposta" pra conferir.</p>
 
-  <h2 class="domain-heading">D1 — Agentic Architecture &amp; Orchestration</h2>
+  <h2 class="domain-heading" id="D1">D1 — Agentic Architecture &amp; Orchestration</h2>
 
 <details class="question" data-search="a coordinator spawns a research subagent to investigate market trends. the subagent returns detailed findings. the coordinator then needs to pass these findings to a synthesis subagent for report writing. however, the synthesis subagent produces a report that contradicts the research findings. what is the most likely cause? multi-agent research system d1">
   <summary>
@@ -1441,7 +1449,7 @@
     <button type="button" class="verify-btn">Verificar resposta</button>
   </div>
 </details>
-<h2 class="domain-heading">D2 — Tool Design &amp; MCP Integration</h2>
+<h2 class="domain-heading" id="D2">D2 — Tool Design &amp; MCP Integration</h2>
 
 <details class="question" data-search="the data platform team needs to share their snowflake and postgresql mcp server configurations with all team members whilst allowing individual developers to experiment with a personal api integration server. where should each configuration be placed? enterprise data platform with federated queries d2">
   <summary>
@@ -2486,7 +2494,7 @@
     <button type="button" class="verify-btn">Verificar resposta</button>
   </div>
 </details>
-<h2 class="domain-heading">D3 — Claude Code Configuration &amp; Workflows</h2>
+<h2 class="domain-heading" id="D3">D3 — Claude Code Configuration &amp; Workflows</h2>
 
 <details class="question" data-search="a growing project&#x27;s claude.md has reached 800 lines covering api design rules, testing conventions, deployment procedures, and frontend style guides. most of those topics only matter when working in the matching part of the codebase (api rules in /api, frontend rules in /web, etc.). developers report attention dilution: claude code is increasingly inconsistent on specific conventions. what is the recommended fix to reduce the per-session token load while preserving coverage? code generation with claude code d3">
   <summary>
@@ -3618,7 +3626,7 @@
     <button type="button" class="verify-btn">Verificar resposta</button>
   </div>
 </details>
-<h2 class="domain-heading">D4 — Prompt Engineering &amp; Structured Output</h2>
+<h2 class="domain-heading" id="D4">D4 — Prompt Engineering &amp; Structured Output</h2>
 
 <details class="question" data-search="your extraction pipeline retries failed documents, but the retry simply resends the original document with the same prompt. success rates on retries are only marginally better than the first attempt. developers have identified that most failures are format mismatches where the model places values in the wrong fields. how should you improve the retry mechanism? structured data extraction pipeline d4">
   <summary>
@@ -4518,7 +4526,7 @@
     <button type="button" class="verify-btn">Verificar resposta</button>
   </div>
 </details>
-<h2 class="domain-heading">D5 — Context Management &amp; Reliability</h2>
+<h2 class="domain-heading" id="D5">D5 — Context Management &amp; Reliability</h2>
 
 <details class="question" data-search="a customer support agent searches for a customer named &#x27;sarah johnson&#x27; and the lookup tool returns three matching accounts with the same name but different addresses and account ages. the agent selects the most recently active account and proceeds with the refund. later, the customer calls back because the refund was applied to the wrong account. what should the agent have done differently? customer support resolution agent d5">
   <summary>
