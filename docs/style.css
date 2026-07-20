@@ -181,33 +181,86 @@ details.question summary .qmeta {
   margin-bottom: 0.3rem;
 }
 
+.hint {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.55;
+  margin: -1.25rem 0 1.5rem;
+}
+
 .options {
-  list-style: none;
-  padding: 0;
   margin: 0.9rem 0 0;
 }
 
-.options li {
+.option-row { margin-bottom: 0.4rem; }
+
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
   padding: 0.55rem 0.75rem;
   border-radius: 0.5rem;
-  margin-bottom: 0.4rem;
   font-size: 0.9rem;
   line-height: 1.45;
   background: rgba(237, 227, 208, 0.04);
+  border: 1px solid rgba(237, 227, 208, 0.12);
+  color: var(--beige);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.options li.correct {
-  background: rgba(111, 207, 151, 0.15);
-  border: 1px solid rgba(111, 207, 151, 0.4);
+.option-btn:hover { background: rgba(237, 227, 208, 0.09); }
+
+.option-row.selected .option-btn {
+  border-color: var(--aqua-bright);
+  background: rgba(111, 207, 151, 0.1);
 }
 
-.options li .letter { font-weight: 700; margin-right: 0.4rem; }
+.quiz.revealed .option-btn { cursor: default; pointer-events: none; }
+
+.quiz.revealed .option-row[data-correct="true"] .option-btn {
+  background: rgba(111, 207, 151, 0.18);
+  border-color: rgba(111, 207, 151, 0.5);
+}
+
+.quiz.revealed .option-row.selected[data-correct="false"] .option-btn {
+  background: rgba(224, 108, 92, 0.16);
+  border-color: rgba(224, 108, 92, 0.5);
+}
+
+.option-btn .letter { font-weight: 700; margin-right: 0.4rem; }
 
 .explanation {
+  display: none;
   font-size: 0.85rem;
   opacity: 0.75;
-  margin-top: 0.3rem;
+  margin: 0.3rem 0 0 0.75rem;
   line-height: 1.5;
+}
+
+.quiz.revealed .explanation { display: block; }
+
+.verify-btn {
+  display: block;
+  margin: 1rem auto 0;
+  background: var(--aqua);
+  color: var(--navy-deep);
+  font-weight: 700;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.55rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.verify-btn:hover { background: var(--aqua-bright); }
+
+.quiz.revealed .verify-btn {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
 }
 
 .hidden { display: none !important; }

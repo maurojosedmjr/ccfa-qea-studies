@@ -32,23 +32,26 @@ def e(s: str) -> str:
 
 def render_question(q: dict) -> str:
     opts = sorted(q["options"], key=lambda o: o["letter"])
-    options_html = []
+    rows = []
     for o in opts:
-        cls = "correct" if o["correct"] else ""
         explanation = f'<div class="explanation">{e(o["explanation"])}</div>' if o.get("explanation") else ""
-        options_html.append(
-            f'<li class="{cls}"><span class="letter">{e(o["letter"])}.</span>'
-            f'{e(o["text"])}{explanation}</li>'
-        )
+        rows.append(f"""
+    <div class="option-row" data-correct="{'true' if o['correct'] else 'false'}">
+      <button type="button" class="option-btn"><span class="letter">{e(o['letter'])}.</span> {e(o['text'])}</button>
+      {explanation}
+    </div>""")
     return f"""
 <details class="question" data-search="{e((q['question'] + ' ' + q['scenario'] + ' ' + q['domain']).lower())}">
   <summary>
     <span class="qmeta">{e(q['number'])} · {e(q['scenario'])}</span>
     {e(q['question'])}
   </summary>
-  <ul class="options">
-    {''.join(options_html)}
-  </ul>
+  <div class="quiz">
+    <div class="options">
+      {''.join(rows)}
+    </div>
+    <button type="button" class="verify-btn">Verificar resposta</button>
+  </div>
 </details>"""
 
 
@@ -86,6 +89,7 @@ def main():
   <p class="attribution">{e(SOURCE_NOTE)}</p>
 
   <input id="search" type="search" placeholder="Buscar por palavra-chave, cenário ou domínio (D1-D5)...">
+  <p class="hint">Clique numa opção e depois em "Verificar resposta" pra conferir.</p>
 
   {body}
 
@@ -101,6 +105,31 @@ def main():
     for (const el of items) {{
       el.classList.toggle('hidden', q !== '' && !el.dataset.search.includes(q));
     }}
+  }});
+
+  document.querySelectorAll('.quiz').forEach(quiz => {{
+    const rows = quiz.querySelectorAll('.option-row');
+    const verifyBtn = quiz.querySelector('.verify-btn');
+
+    rows.forEach(row => {{
+      row.querySelector('.option-btn').addEventListener('click', () => {{
+        if (quiz.classList.contains('revealed')) return;
+        rows.forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+      }});
+    }});
+
+    verifyBtn.addEventListener('click', () => {{
+      if (quiz.classList.contains('revealed')) return;
+      if (!quiz.querySelector('.option-row.selected')) {{
+        const original = verifyBtn.textContent;
+        verifyBtn.textContent = 'Selecione uma opção primeiro';
+        setTimeout(() => {{ verifyBtn.textContent = original; }}, 1500);
+        return;
+      }}
+      quiz.classList.add('revealed');
+      verifyBtn.textContent = 'Respondido';
+    }});
   }});
 </script>
 </body>
